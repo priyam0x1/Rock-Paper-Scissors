@@ -3,6 +3,11 @@ let compScore = 0;
 
 let choices = document.querySelectorAll(".choice");
 
+let genCompChoice = () => {
+  const choices = ["rock", "paper", "scissors"];
+  let num = Math.random();
+};
+
 let playeGame = (userChoice) => {
   console.log(`User Choice is ${userChoice}`);
 };
