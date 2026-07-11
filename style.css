@@ -59,3 +59,24 @@ img {
   padding: 1rem;
   border-radius: 1rem;
 }
+
+#reset {
+  display: inline-block;
+  margin-top: 5px;
+  border: 2px double #081b31;
+  background-color: transparent;
+  color: #081b31;
+  font-size: 1.2rem;
+  padding: 0.8rem;
+  border-radius: 1rem;
+  transition-duration: 0.2s;
+}
+
+#reset:hover {
+  background-color: red;
+  color: white;
+  font-weight: 500;
+  border: 2px double transparent;
+  cursor: pointer;
+  opacity: 0.7;
+}

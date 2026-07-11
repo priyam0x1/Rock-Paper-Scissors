@@ -2,9 +2,11 @@ let userScore = 0;
 let compScore = 0;
 let userScorePara = document.getElementById("user-score");
 let compScorePara = document.getElementById("comp-score");
+let resetBtn = document.getElementById("reset");
 
 let choices = document.querySelectorAll(".choice");
 
+// Generate Computer Choice
 let genCompChoice = () => {
   const choices = ["rock", "paper", "scissors"];
   let num = Math.floor(Math.random() * 3);
@@ -28,6 +30,16 @@ let showWinner = (userWin, userChoice, compChoice) => {
     msg.innerText = `You Lost, ${compChoice} beats your ${userChoice}`;
     msg.style.backgroundColor = "red";
   }
+};
+
+// To reset game
+let resetGame = () => {
+  userScore = 0;
+  compScore = 0;
+  compScorePara.innerText = compScore;
+  userScorePara.innerText = userScore;
+  msg.innerText = "Play your move";
+  msg.style.backgroundColor = "#081b31";
 };
 
 let playeGame = (userChoice) => {
@@ -56,3 +68,5 @@ choices.forEach((choice) => {
     playeGame(userChoice);
   });
 });
+
+resetBtn.addEventListener("click", resetGame);
