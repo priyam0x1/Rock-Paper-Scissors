@@ -1,5 +1,7 @@
 let userScore = 0;
 let compScore = 0;
+let userScorePara = document.getElementById("user-score");
+let compScorePara = document.getElementById("comp-score");
 
 let choices = document.querySelectorAll(".choice");
 
@@ -10,27 +12,26 @@ let genCompChoice = () => {
 };
 
 let drawGame = () => {
-  console.log("The game was a draw");
   msg.innerText = "Game was a draw, Play Again";
   msg.style.backgroundColor = "#081b31";
 };
 
 let showWinner = (userWin, userChoice, compChoice) => {
   if (userWin) {
-    console.log("User Won");
+    userScore++;
+    userScorePara.innerText = userScore;
     msg.innerText = `You Win! Your ${userChoice} beats ${compChoice}`;
     msg.style.backgroundColor = "green";
   } else {
-    console.log("Computer Won");
+    compScore++;
+    compScorePara.innerText = compScore;
     msg.innerText = `You Lost, ${compChoice} beats your ${userChoice}`;
     msg.style.backgroundColor = "red";
   }
 };
 
 let playeGame = (userChoice) => {
-  console.log(`User Choice = ${userChoice}`);
   const compChoice = genCompChoice();
-  console.log(`Comp Choice = ${compChoice}`);
 
   //Started The Real Game
 
